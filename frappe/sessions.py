@@ -126,6 +126,7 @@ def clear_expired_sessions():
 		delete_session(sid, reason="Session Expired")
 
 
+@frappe.whitelist(allow_guest=True)
 def get():
 	"""get session boot info"""
 	from frappe.boot import get_bootinfo, get_unseen_notes
