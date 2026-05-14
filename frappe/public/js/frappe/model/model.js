@@ -238,6 +238,11 @@ $.extend(frappe.model, {
 	},
 
 	with_doctype: function (doctype, callback, async) {
+		/* Callers may pass undefined (e.g. Query Report when Report.ref_doctype is empty) — do not call getdoctype without doctype. */
+		if (!doctype) {
+			callback && callback();
+			return Promise.resolve();
+		}
 		if (locals.DocType[doctype]) {
 			callback && callback();
 			return Promise.resolve();
